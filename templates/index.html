@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grade Manager</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f5f5f5;
+      }
+      table {
+        width: 80%;
+        border-collapse: collapse;
+        background: white;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+      form {
+        margin-bottom: 20px;
+      }
+      .avg {
+        font-weight: bold;
+        color: green;
+      }
+      a {
+        text-decoration: none;
+        padding: 5px 10px;
+      }
+      .edit-btn {
+        color: blue;
+      }
+      .delete-btn {
+        color: red;
+      }
+      input {
+        padding: 5px;
+      }
+      .flash {
+        background: #ffdddd;
+        color: red;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Grade Manager</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %} {% if messages %} {% for msg in
+    messages %}
+    <div class="flash">{{ msg }}</div>
+    {% endfor %} {% endif %} {% endwith %}
+
+    <!-- Form: Handles both Add & Update -->
+    {% if edit_mode %}
+    <form action="/update/{{ grade.id }}" method="POST">
+      <input type="text" name="name" value="{{ grade.name }}" required />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject1"
+        value="{{ grade.subject1 }}"
+        required
+      />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject2"
+        value="{{ grade.subject2 }}"
+        required
+      />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject3"
+        value="{{ grade.subject3 }}"
+        required
+      />
+      <button type="submit">Update Grade</button>
+    </form>
+    {% else %}
+    <form action="/add" method="POST">
+      <input type="text" name="name" placeholder="Student Name" required />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject1"
+        placeholder="Subject 1"
+        required
+      />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject2"
+        placeholder="Subject 2"
+        required
+      />
+      <input
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        name="subject3"
+        placeholder="Subject 3"
+        required
+      />
+      <button type="submit">Add Grade</button>
+    </form>
+    {% endif %}
+
+    <!-- Table -->
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Subject 1</th>
+        <th>Subject 2</th>
+        <th>Subject 3</th>
+        <th>Average</th>
+        <th>Action</th>
+      </tr>
+      {% for g in grades %}
+      <tr>
+        <td>{{ g.name }}</td>
+        <td>{{ g.subject1 }}</td>
+        <td>{{ g.subject2 }}</td>
+        <td>{{ g.subject3 }}</td>
+        <td class="avg">{{ g.avg }}</td>
+        <td>
+          <a href="/edit/{{ g.id }}" class="edit-btn">Update</a>
+          <a href="/delete/{{ g.id }}" class="delete-btn">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
